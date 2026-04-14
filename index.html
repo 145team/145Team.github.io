@@ -1,21 +1,20 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>145 Team | Game Development Studio</title>
+    <title>145 Team | Indie Game Studio</title>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
     <style>
         :root {
             --black: #0a0a0a;
-            --dark-grey: #1a1a1a;
+            --dark-grey: #161616;
             --orange: #ff8c00;
             --yellow: #ffcc00;
             --white: #ffffff;
             --gradient: linear-gradient(45deg, #ff8c00, #ffcc00);
-            --shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
         * {
@@ -33,60 +32,65 @@
             overflow-x: hidden;
         }
 
-        /* --- Animazioni --- */
+        /* Animations */
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .reveal {
-            animation: fadeInUp 0.8s ease forwards;
-        }
+        .reveal { animation: fadeInUp 0.8s ease forwards; }
 
-        /* --- Navbar --- */
+        /* Navbar */
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 10%;
-            background: rgba(10, 10, 10, 0.95);
+            padding: 15px 10%;
+            background: rgba(10, 10, 10, 0.9);
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid rgba(255, 140, 0, 0.1);
-            backdrop-filter: blur(5px);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 140, 0, 0.2);
         }
 
-        .logo {
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 40px;
+        }
+
+        .nav-logo span {
             font-weight: 900;
-            font-size: 1.8rem;
+            font-size: 1.2rem;
             color: var(--white);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+            letter-spacing: 1px;
         }
-
-        .logo span { color: var(--orange); }
 
         .nav-links {
             display: flex;
             list-style: none;
         }
 
-        .nav-links li { margin-left: 30px; }
+        .nav-links li { margin-left: 25px; }
         .nav-links a {
             text-decoration: none;
             color: var(--white);
-            font-weight: 400;
-            transition: 0.3s;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
+            font-weight: 700;
+            transition: 0.3s;
         }
 
-        .nav-links a:hover { color: var(--yellow); }
+        .nav-links a:hover { color: var(--orange); }
 
-        /* --- Hero Section --- */
+        /* Hero */
         .hero {
             height: 100vh;
             display: flex;
@@ -98,201 +102,225 @@
             padding: 0 20px;
         }
 
+        .hero img {
+            width: 180px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px rgba(255, 204, 0, 0.3));
+        }
+
         .hero h1 {
-            font-size: 5.5rem;
+            font-size: 5rem;
             font-weight: 900;
             background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
-            letter-spacing: -2px;
+            text-transform: uppercase;
         }
 
         .hero p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            color: #ccc;
+            font-size: 1.1rem;
+            color: #888;
             margin-bottom: 30px;
+            max-width: 500px;
         }
 
-        .btn {
-            padding: 15px 40px;
-            background: var(--gradient);
-            color: var(--black);
-            text-decoration: none;
-            font-weight: 700;
-            border-radius: 5px;
-            transition: transform 0.3s, box-shadow 0.3s;
-            text-transform: uppercase;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 25px rgba(255, 140, 0, 0.5);
-        }
-
-        /* --- Sezione Giochi --- */
+        /* Sections */
+        .container { padding: 100px 10% 50px; }
         .section-title {
             text-align: center;
-            padding: 120px 0 60px;
-            font-size: 2.8rem;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
             text-transform: uppercase;
             font-weight: 900;
         }
+        .section-title span { color: var(--orange); }
 
-        .section-title span {
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .games-container {
+        /* Games Grid */
+        .games-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 50px;
-            padding: 0 10% 120px 10%;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
         }
 
         .game-card {
             background: var(--dark-grey);
-            border-radius: 15px;
+            border-radius: 20px;
             overflow: hidden;
             border: 1px solid #222;
-            transition: 0.4s ease-out;
-            box-shadow: var(--shadow);
+            transition: 0.4s;
+            position: relative;
         }
 
         .game-card:hover {
+            transform: translateY(-10px);
             border-color: var(--yellow);
-            transform: translateY(-12px);
+        }
+
+        .game-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--orange);
+            color: var(--black);
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            font-weight: 900;
+            border-radius: 5px;
+            text-transform: uppercase;
         }
 
         .game-img {
             width: 100%;
-            height: 220px;
+            height: 200px;
             overflow: hidden;
-            border-bottom: 2px solid #222;
         }
 
         .game-img img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: 0.5s;
         }
 
-        .game-card:hover .game-img img {
-            transform: scale(1.1);
+        .game-content { padding: 25px; }
+        .game-content h3 { color: var(--yellow); margin-bottom: 10px; font-size: 1.4rem; }
+        .game-content p { font-size: 0.9rem; color: #aaa; margin-bottom: 20px; height: 60px; }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: var(--gradient);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            transition: 0.3s;
         }
 
-        .game-info { padding: 30px; text-align: left; }
-        .game-info h3 { margin-bottom: 12px; color: var(--yellow); font-size: 1.5rem; }
-        .game-info p { font-size: 0.95rem; color: #aaa; margin-bottom: 25px; min-height: 70px;}
+        .btn:hover { box-shadow: 0 0 20px rgba(255, 140, 0, 0.4); }
 
-        /* --- Footer & Social --- */
+        /* About Section */
+        #about {
+            background: #0d0d0d;
+            padding: 100px 10%;
+            text-align: center;
+        }
+
+        .about-text {
+            max-width: 800px;
+            margin: 0 auto;
+            color: #bbb;
+            font-size: 1.1rem;
+        }
+
+        .about-text p { margin-bottom: 20px; }
+
+        /* Footer */
         footer {
+            padding: 60px 10%;
             background: #000;
-            padding: 80px 10% 40px;
             text-align: center;
             border-top: 1px solid #1a1a1a;
         }
 
-        .social-links {
-            margin-bottom: 40px;
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-        }
-
-        .social-links a {
-            color: rgba(255,255,255,0.6);
-            font-size: 1.8rem;
+        .social-icons a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 15px;
             transition: 0.3s;
         }
 
-        .social-links a:hover {
-            color: var(--white);
-            transform: translateY(-5px);
-        }
-        
-        /* Icone specifiche hover */
-        .social-links a.x:hover { color: #f5f5f5; } /* White for X */
-        .social-links a.yt:hover { color: #FF0000; } /* Red for YouTube */
-        .social-links a.itch:hover { color: #FF2449; } /* Pink/Red for Itch */
+        .social-icons a:hover { color: var(--orange); transform: scale(1.2); }
 
-        .footer-logo {
-            font-weight: 900;
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-            color: #555;
-            text-transform: uppercase;
-        }
+        .footer-logo { margin: 20px 0; font-weight: 900; font-size: 1.5rem; }
+        .footer-logo span { color: var(--orange); }
 
-        .copyright { color: #333; font-size: 0.8rem; }
-
-        /* Responsive */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 3.5rem; }
+            .hero h1 { font-size: 3rem; }
             .nav-links { display: none; }
-            .section-title { font-size: 2rem; }
-            .logo { font-size: 1.5rem; }
         }
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo"><span>145</span> TEAM</div>
+        <a href="#home" class="nav-logo">
+            <img src="logo.png" alt="145 Team Logo">
+            <span>145 TEAM</span>
+        </a>
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
-            <li><a href="#games">Giochi</a></li>
-            <li><a href="https://145-team.itch.io/" target="_blank">Itch.io <i class="fas fa-external-link-alt" style="font-size:0.7rem;"></i></a></li>
+            <li><a href="#games">Games</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="https://145-team.itch.io/" target="_blank">Itch.io</a></li>
         </ul>
     </nav>
 
     <section class="hero" id="home">
+        <img src="logo.png" alt="145 Team" class="reveal">
         <h1 class="reveal">145 TEAM</h1>
-        <p class="reveal" style="animation-delay: 0.2s;">Piccolo team di sviluppatori indie. Creiamo mondi, dai misteri oscuri delle miniere profonde alle sfide acrobatiche nel vuoto geometrico.</p>
-        <a href="#games" class="btn reveal" style="animation-delay: 0.4s;">Esplora i Titoli</a>
+        <p class="reveal" style="animation-delay: 0.2s;">Independent game developers crafting unique digital experiences for players worldwide.</p>
+        <a href="#games" class="btn reveal" style="animation-delay: 0.4s;">Our Projects</a>
     </section>
 
-    <h2 class="section-title" id="games">I nostri <span>Capolavori</span></h2>
+    <div class="container" id="games">
+        <h2 class="section-title">Our <span>Games</span></h2>
+        
+        <div class="games-grid">
+            <div class="game-card reveal">
+                <div class="game-img">
+                    <img src="https://img.itch.zone/aW1nLzI0MjMwOTc4LnBuZw==/315x250%23c/24xazA.png" alt="Cave of Shadows">
+                </div>
+                <div class="game-content">
+                    <h3>Cave of Shadows</h3>
+                    <p>A deep-sea miner ventures into a dark mine full of secrets. An atmospheric journey through the shadows.</p>
+                    <a href="https://145-team.itch.io/cave-of-shadows" target="_blank" class="btn">Play on Itch.io</a>
+                </div>
+            </div>
 
-    <div class="games-container">
-        <div class="game-card reveal">
-            <div class="game-img">
-                <img src="https://img.itch.zone/aW1nLzI1NzI5NDc3LnBuZw==/315x250%23c/A5RKY9.png" alt="Cave of Shadows di 145 Team">
+            <div class="game-card reveal" style="animation-delay: 0.2s;">
+                <div class="game-img">
+                    <img src="https://img.itch.zone/aW1nLzc4NjMyODEucG5n/original/VZGf0i.png" alt="Cube Parkour 4">
+                </div>
+                <div class="game-content">
+                    <h3>Cube Parkour 4</h3>
+                    <p>A relaxing geometric experience. Master the cube's movements through challenging levels and various modes.</p>
+                    <a href="https://145-team.itch.io/cube-parkour-4" target="_blank" class="btn">Play on Itch.io</a>
+                </div>
             </div>
-            <div class="game-info">
-                <h3>Cave of Shadows</h3>
-                <p>Un minatore si avventura in questa miniera oscura e piena di segreti. Un platform atmosferico pieno di mistero.</p>
-                <a href="https://145-team.itch.io/cave-of-shadows" target="_blank" class="btn" style="padding: 10px 25px; font-size: 0.85rem; width: 100%; text-align: center; display: block;">Gioca ora su Itch.io</a>
-            </div>
-        </div>
 
-        <div class="game-card reveal" style="animation-delay: 0.2s;">
-            <div class="game-img">
-                <img src="https://img.itch.zone/aW1nLzc4NjMyODEucG5n/original/VZGf0i.png" alt="Cube Parkour 4 di 145 Team">
-            </div>
-            <div class="game-info">
-                <h3>Cube Parkour 4</h3>
-                <p>Un gioco molto relax dove controlli un cubo attraverso livelli geometrici e varie modalità. Completa le sfide acrobatiche.</p>
-                <a href="https://145-team.itch.io/cube-parkour-4" target="_blank" class="btn" style="padding: 10px 25px; font-size: 0.85rem; width: 100%; text-align: center; display: block;">Esplora su Itch.io</a>
+            <div class="game-card reveal" style="animation-delay: 0.4s;">
+                <div class="game-badge">Coming Soon</div>
+                <div class="game-img">
+                    <img src="https://pbs.twimg.com/media/HCA1PpQWAAAqk67?format=jpg&name=large" alt="Dot Survivor">
+                </div>
+                <div class="game-content">
+                    <h3>Dot Survivor</h3>
+                    <p>Action-packed zombie shooter. Survive the apocalypse with 3 game modes: Campaign, Horde, and Mission.</p>
+                    <span class="btn" style="background: #333; color: #777; cursor: default;">Stay Tuned</span>
+                </div>
             </div>
         </div>
     </div>
 
-    <footer>
-        <div class="social-links">
-            <a href="https://x.com/145_Team" target="_blank" class="x" title="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
-            <a href="https://www.youtube.com/@145team" target="_blank" class="yt" title="YouTube"><i class="fab fa-youtube"></i></a>
-            <a href="https://145-team.itch.io/" target="_blank" class="itch" title="Itch.io Page"><i class="fab fa-itch-io"></i></a>
+    <section id="about" class="reveal">
+        <h2 class="section-title">Who <span>We Are</span></h2>
+        <div class="about-text">
+            <p><strong>145 Team</strong> is a small, passionate group of indie game developers dedicated to pushing the boundaries of creativity. We believe that games are more than just entertainment; they are immersive worlds waiting to be explored.</p>
+            <p>Our team focuses on diverse genres, from atmospheric platformers to high-intensity survival shooters. Whether it's the mystery of <i>Cave of Shadows</i> or the geometric precision of <i>Cube Parkour</i>, we put our hearts into every pixel and line of code.</p>
+            <p>Based on our love for gaming culture, we strive to build a community where players can connect and enjoy unique experiences. Join us on our journey as we develop our next big title: <strong>Dot Survivor</strong>.</p>
         </div>
-        <div class="footer-logo">145 TEAM</div>
-        <p>Sviluppo Videogiochi Indie</p>
-        <p class="copyright">© 2026. Tutti i diritti riservati.</p>
+    </section>
+
+    <footer>
+        <div class="social-icons">
+            <a href="https://x.com/145_Team" target="_blank"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://www.youtube.com/@145team" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="https://145-team.itch.io/" target="_blank"><i class="fab fa-itch-io"></i></a>
+        </div>
+        <div class="footer-logo">145 <span>TEAM</span></div>
+        <p>© 2026 145 Team. All rights reserved.</p>
     </footer>
 
 </body>
